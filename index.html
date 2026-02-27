@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTask - Study With Your Emotions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mood="default">
+    
+    <!-- Mood Selection Modal -->
+    <div id="mood-overlay" class="mood-overlay active">
+        <div class="mood-modal">
+            <div class="modal-header">
+                <h2>How are you feeling right now?</h2>
+                <p>Select your current mood to adapt your workspace.</p>
+            </div>
+            <div class="mood-grid">
+                <button class="mood-btn" data-mood="angry">
+                    <i data-lucide="flame"></i>
+                    <span>Angry</span>
+                </button>
+                <button class="mood-btn" data-mood="stressed">
+                    <i data-lucide="zap"></i>
+                    <span>Stressed</span>
+                </button>
+                <button class="mood-btn" data-mood="tired">
+                    <i data-lucide="battery-low"></i>
+                    <span>Tired</span>
+                </button>
+                <button class="mood-btn" data-mood="sad">
+                    <i data-lucide="cloud-rain"></i>
+                    <span>Sad</span>
+                </button>
+                <button class="mood-btn" data-mood="calm">
+                    <i data-lucide="wind"></i>
+                    <span>Calm</span>
+                </button>
+                <button class="mood-btn" data-mood="happy">
+                    <i data-lucide="sun"></i>
+                    <span>Happy</span>
+                </button>
+                <button class="mood-btn" data-mood="motivated">
+                    <i data-lucide="rocket"></i>
+                    <span>Motivated</span>
+                </button>
+                <button class="mood-btn" data-mood="focused">
+                    <i data-lucide="target"></i>
+                    <span>Focused</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <main class="app-container hidden" id="app">
+        <header class="app-header">
+            <div class="header-left">
+                <h1 id="greeting">Good day</h1>
+                <p class="subtitle">You are feeling <span id="current-mood-text" class="highlight-text">Neutral</span></p>
+            </div>
+            <button id="change-mood-btn" class="header-action-btn" aria-label="Change Mood">
+                <i data-lucide="smile"></i>
+                <span>Change Mood</span>
+            </button>
+        </header>
+
+        <section class="smart-suggestions glass-panel">
+            <div class="suggestion-header">
+                <div class="icon-wrapper">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h3>Smart Suggestion</h3>
+            </div>
+            <p id="suggestion-text">Loading suggestion...</p>
+        </section>
+
+        <section class="task-section">
+            <div class="task-input-wrapper glass-panel">
+                <form id="task-form">
+                    <input type="text" id="task-input" placeholder="What would you like to accomplish?" autocomplete="off" required>
+                    <button type="submit" id="add-task-btn" class="primary-btn">
+                        <i data-lucide="plus"></i>
+                        <span>Add Task</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="task-list-container">
+                <div class="list-header">
+                    <h2>Your Tasks</h2>
+                    <span id="task-count">0 tasks</span>
+                </div>
+                <ul id="task-list" class="task-list">
+                    <!-- Task items will be dynamically inserted here -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <i data-lucide="check-circle-2"></i>
+                    <p>No tasks yet. Add one above to get started!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
